@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Every pre-token protocol in the snapshot, ranked by what its launch would be worth — and how to farm it.</p>
+  </div>
+  <div class="meta" id="meta">Loading snapshot data…</div>
+</header>
+
+<section class="method" id="method">
+  <h2>How the implied value is worked out</h2>
+  <p><strong>Implied value = TVL × peer multiple × growth × age × chains.</strong> The peer multiple is the median market-cap-to-TVL ratio of protocols <em>in the same category</em> whose token already trades (at least 3 peers, otherwise the global median of 0.214). Growth is the 7-day TVL change, clamped to −30%…+60%. Age is how long the protocol has run with no token recorded, up to +20%. Chains adds up to +10% for multi-chain reach. Nothing here is a hardcoded list of names: the same formula ranks every protocol, and a protocol the snapshot leaves out of its watchlist is ranked exactly the same way.</p>
+  <p class="note">“Records no token” means the snapshot's DefiLlama record carries no token for the protocol — it is not proof that it has none, and nothing here predicts whether or when a token is issued. Wrapped, staked and bridged products of tokens that already trade, and centralised exchanges, are left out: they are not standalone launches. Snapshot date: <span id="asof">2026-11-14</span>. Source: DefiLlama protocols API, frozen for this competition.</p>
+</section>
+
+<section class="controls">
+  <label>Search <input id="q" type="search" placeholder="protocol name or slug…" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label>Min TVL <select id="minTvl">
+    <option value="0">Any TVL</option>
+    <option value="50000000">$50M and up</option>
+    <option value="100000000">$100M and up</option>
+    <option value="250000000">$250M and up</option>
+  </select></label>
+  <label>Sort <select id="sort">
+    <option value="implied">Implied value (high to low)</option>
+    <option value="tvl">TVL (high to low)</option>
+    <option value="growth">7-day growth (high to low)</option>
+    <option value="age">Age without token (oldest first)</option>
+  </select></label>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <button id="reset" type="button">Reset filters</button>
+</section>
+
+<p class="count" id="count"></p>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Age</th><th>Implied value</th><th>Peer ×</th><th></th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <section class="detail" id="detail" hidden>
+    <button id="closeDetail" type="button">← Back to the board</button>
+    <h2 id="dName"></h2>
+    <p id="dMeta"></p>
+    <div class="breakdown" id="dBreak"></div>
+    <h3>How to farm it</h3>
+    <ol id="dSteps"></ol>
+    <p class="note">Costs are rough gas-plus-capital guides for the chain shown, not quotes. Never farm with money you cannot afford to lose, and never pay anyone who promises a guaranteed allocation.</p>
+  </section>
+
+  <section class="peers">
+    <h2>Peer benchmarks — what tokens already trade at</h2>
+    <p>Median market-cap / TVL of token-bearing protocols, per category. This is the multiple each row is valued at (categories with fewer than 3 peers use the global median).</p>
+    <table id="peerTable">
+      <thead><tr><th>Category</th><th>Peer protocols</th><th>Median mcap / TVL</th></tr></thead>
+      <tbody id="peerRows"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Token Launch Radar — built for the make.fun token-radar-01 bounty. Data: one frozen DefiLlama snapshot; the board is this entry's own claim, never a price, a promise or investment advice.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
